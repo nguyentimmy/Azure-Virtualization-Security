@@ -61,7 +61,7 @@ Use the Azure portal to create a resource group that will contain everything the
 
 - Once the group is created, click on **Go to resource group** in the top-right corner of the screen to view your new resource group.
 
-    ![](Resources/1/Images/resource_group/go_to_resouce.png)
+    ![](Resources/1/Images/resource_group/go_to_resource.png)
 
 ---
 
@@ -91,12 +91,12 @@ Fill in the network settings:
 
     - Carefully configuring the region of your resources is important for ensuring low latency and high availability. Resources should be located as close as possible to those who will be consuming them.
 
-![](Resources/1/Activities/04_Virtual_Networking/Solved/Images/virtual_net/vNet1.png)
+![](Resources/1/Images/virtual_net/vNet1.png)
 
 - IP Addresses: Azure requires you to define a network and subnet.
     - Use the defaults on this tab.
 
-![](Resources/1/Activities/04_Virtual_Networking/Solved/Images/virtual_net/vNet2.png)
+![](Resources/1/Images/virtual_net/vNet2.png)
 
 - Security: Leave the default settings.
 
@@ -104,17 +104,17 @@ Fill in the network settings:
 
 - Tags: No tags are needed.
 
-![](Resources/1/Activities/04_Virtual_Networking/Solved/Images/virtual_net/vNet4.png)
+![](Resources/1/Images/virtual_net/vNet4.png)
 
 Click **Create**.
 
-![](Resources/1/Activities/04_Virtual_Networking/Solved/Images/virtual_net/create_network.png)
+![](Resources/1/Images/virtual_net/create_network.png)
 
 Once you have created your resource group and VNet, return to the home screen and choose the resource group option. 
 - This provides a list of all resource groups in your account. 
 - Choose the group that you created and you should see your VNet listed as a resource. 
 
-![](Resources/1/Activities/04_Virtual_Networking/Solved/Images/virtual_net/final_resource_group.png)
+![](Resources/1/Images/virtual_net/final_resource_group.png)
 
 You now have a resource group and VNet that you can use to create the rest of the cloud infrastructure throughout the unit.
 
@@ -479,7 +479,7 @@ The goal of this activity was to configure your jump box to run Docker container
 
         - Description: Write a short description similar to: "Allow SSH from the jump box IP."
 
-        ![](Resources/2/Images/Docker_Ansible/JumpBox_settings1.png)
+        ![](Resources/2/Images/Docker_Ansible/JumpBox_settings.png)
 
 Your final security group rules should be similar to this:
 
@@ -552,7 +552,7 @@ In this activity, you launched a new VM from the Azure portal that could only be
 
     - Get the internal IP for your new VM from the Details page.
 
-![](3/Images/web-reset-ssh/reset-ssh.png)
+![](Resources/3/Images/new-VM/vm-details.png)
 
 3. After your VM launches, test your connection using `ssh` from your jump box Ansible container. 
     - Note: If only TCP connections are enabled for SSH in your security group rule, ICMP packets will not be allowed, so you will not be able to use `ping`. 
@@ -935,19 +935,19 @@ To complete this activity, you had to install a load balancer in front of the VM
 1. Create a new load balancer and assign it a static IP address.
 
     - Start from the homepage and search for "load balancer."
-![](3/Images/Load-Balancer/LBSearch.png)
+![](Resources/3/Images/Load-Balancer/LBSearch.png)
 
 - Click **+ Create** to create a new load balancer.
     - It should have a static public IP address. 
     - Click **Create** to create the load balancer.
-![](3/Images/CreateLB1.png)
-![](3/Images/Load-Balancer/FinalizeLB.png)
+![](Resources/3/Images/CreateLB1.png)
+![](Resources/3/Images/Load-Balancer/FinalizeLB.png)
 
 2. Add a health probe to regularly check all the VMs and make sure they are able to receive traffic.
-![](3/Images/Load-Balancer/HealthProbe.png)
+![](Resources/3/Images/Load-Balancer/HealthProbe.png)
 
 3. Create a backend pool and add BOTH of your VM's to it.
-![](3/Images/PoolSettings1.png)
+![](Resources/3/Images/PoolSettings1.png)
 
 ---
 
@@ -978,7 +978,7 @@ To complete this activity, you had to install a load balancer in front of the VM
 
     - Floating IP: This can remain the default (**Disabled**).
 
-    ![](3/Images/Load-Balancer/LBRuleSettings.png)
+    ![](Resources/3/Images/Load-Balancer/LBRuleSettings.png)
 
 2. Create a new security group rule to allow port `80` traffic from the internet to your internal VNet.
 
@@ -999,7 +999,7 @@ To complete this activity, you had to install a load balancer in front of the VM
     - Name: Choose an appropriate name that you can recognize later.
   
 
-![](3/Images/HTTP-SG/HTTP-Rule.png)
+![](Resources/3/Images/HTTP-SG/HTTP-Rule.png)
 
 3. Remove the security group rule that blocks _all_ traffic on your vnet to allow traffic from your load balancer through.
 
@@ -1013,7 +1013,7 @@ To complete this activity, you had to install a load balancer in front of the VM
 
         - For example: `http://40.122.71.120/setup.php`
 
-![](3/Images/HTTP-SG/DVWA-Test.png)
+![](Resources/3/Images/HTTP-SG/DVWA-Test.png)
 
 **Note:** With the stated configuration, you will not be able to access these machines from another location unless the security Group rule is changed.
 
